@@ -8,44 +8,37 @@ import java.util.Optional;
 
 @Service
 public class UserService {
-    private List<User> userList = new ArrayList<>();
-    private Long nextId = 1L;
+    private final UserRepository userRepository;
+
+//    private List<User> userList = new ArrayList<>();
+//    private Long nextId = 1L;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public List<User> fetchAllUsers(){
-        return userList;
+        return userRepository.findAll();
     }
 
     // Incrementation of ID numbers
     public void addUser(User user){
-        user.setId(nextId++);
-        userList.add(user);
+        //user.setId(nextId++);
+        userRepository.save(user);
     }
 
     public boolean updateUser(Long id, User updatedUser) {
-        return userList.stream()
-                .filter(user -> user.getId().equals(id))
-                .findFirst()
+        return userRepository.findById(id)
                 .map(existingUser -> {
                     existingUser.setFirstName(updatedUser.getFirstName());
                     existingUser.setLastName(updatedUser.getLastName());
+                    userRepository.save(existingUser);
                     return true;
                 }).orElse(false);
     }
 
-//    public User fetchUser(Long id) {
-//        for (User user : userList) {
-//            if (user.getId().equals(id)) {
-//                return user;
-//            }
-//        }
-//        return null;
-//    }
-
-    // Dynamic generation of ID to fetch data
     public Optional<User> fetchUser(Long id) {
-        return userList.stream()
-                .filter(user -> user.getId().equals(id))
-                .findFirst();
+        return userRepository.findById(id);
     }
 
 
