@@ -1,8 +1,9 @@
-package com.ecom.application;
+package com.ecom.application.Service;
 
+import com.ecom.application.Model.User;
+import com.ecom.application.Repository.UserRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

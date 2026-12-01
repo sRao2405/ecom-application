@@ -1,13 +1,14 @@
-package com.ecom.application;
+package com.ecom.application.Controller;
 
 //import org.apache.catalina.User;
 
+import com.ecom.application.Model.User;
+import com.ecom.application.Service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
