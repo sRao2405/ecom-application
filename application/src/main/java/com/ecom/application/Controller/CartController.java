@@ -1,11 +1,14 @@
 package com.ecom.application.Controller;
 
+import com.ecom.application.Model.CartItem;
 import com.ecom.application.Service.CartService;
 import com.ecom.application.dto.CartItemRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/cart")
@@ -31,8 +34,14 @@ public class CartController {
         boolean deleted = cartService.deleteItemFromCart(userId,productId);
         return deleted ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
-
     }
+
+    @GetMapping
+    public ResponseEntity<List<CartItem>> getCart(
+            @RequestHeader ("X-User-ID") String userId) {
+        return ResponseEntity.ok(cartService.getCart(userId));
+    }
+
 
 
 }
