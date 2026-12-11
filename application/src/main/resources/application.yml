@@ -1,17 +1,41 @@
 #spring.application.name=application
 #spring.jpa.show-sql=true
 #spring.jpa.hibernate.ddl-auto=create
-
 spring:
-    application:
-      name: application
+  application:
+    name: application
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:test
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create
 
-    h2:
-        console:
-            enabled: true
-    datasource:
-        url: jdbc:h2:mem:test
-    jpa:
-      show-sql: true
-      hibernate:
-        ddl-auto: create
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+  endpoint:
+     health:
+       show-details: always
+     shutdown:
+       enabled: true
+
+  info:
+    env:
+      enabled: true
+
+server:
+  shutdown: graceful
+
+info:
+  app:
+    name: MyNewApp
+    description: App built by us
+    version: 1.0.0
